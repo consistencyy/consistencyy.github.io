@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graphic Design Services — Conor McCutcheon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #121211;
+    --surface-2: #1a1a18;
+    --text: #f0ede8;
+    --muted: #8a8880;
+    --dim: #555550;
+    --line: #2a2a26;
+    --serif: "DM Serif Display", Georgia, serif;
+    --sans: "DM Sans", system-ui, sans-serif;
+    --c1: #c8f04a;
+    --c2: #f07aaa;
+    --c3: #6ab4f5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+  }
+  a { color: inherit; }
+  img, video { max-width: 100%; display: block; }
+
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 6vw; border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 20; background: rgba(10,10,10,.92);
+    backdrop-filter: blur(12px);
+  }
+  .brand { font-family: var(--serif); font-size: 1.05rem; text-decoration: none; }
+  .brand em { color: var(--muted); font-style: italic; }
+  .nav-links { display: flex; gap: 1.2rem; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .nav-links a { text-decoration: none; }
+  .nav-links a:hover { color: var(--text); }
+
+  .hero { padding: 4.5rem 6vw 3rem; max-width: 1100px; }
+  .kicker { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--c1); margin-bottom: .8rem; }
+  h1 { font-family: var(--serif); font-size: clamp(2.2rem, 6vw, 4.4rem); line-height: 1.02; letter-spacing: -.03em; font-weight: 400; }
+  h1 em { font-style: italic; color: var(--muted); }
+  .lede { margin-top: 1.2rem; max-width: 38rem; color: var(--muted); font-size: 1.05rem; }
+
+  section { padding: 3.2rem 6vw; border-top: 1px solid var(--line); }
+  h2 { font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 400; letter-spacing: -.02em; margin-bottom: .4rem; }
+  .sec-sub { color: var(--muted); max-width: 36rem; margin-bottom: 1.8rem; }
+
+  .work-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+  }
+  .work-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  }
+  .work-frame {
+    aspect-ratio: 4/3; background:
+      linear-gradient(135deg, color-mix(in srgb, var(--accent, var(--c1)) 18%, #111), #0e0e0c);
+    display: grid; place-items: center; color: var(--dim); font-size: .78rem; letter-spacing: .12em;
+    text-transform: uppercase; position: relative;
+  }
+  .work-frame span { border: 1px dashed color-mix(in srgb, var(--accent, var(--c1)) 50%, transparent); padding: .6rem .8rem; border-radius: 6px; }
+  .work-meta { padding: 1rem 1.05rem 1.15rem; }
+  .work-meta h3 { font-size: 1rem; margin-bottom: .25rem; }
+  .work-meta p { color: var(--muted); font-size: .86rem; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .step { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.15rem; }
+  .step-n { font-family: var(--serif); font-style: italic; color: var(--c2); margin-bottom: .45rem; }
+  .step h3 { font-size: 1rem; margin-bottom: .35rem; }
+  .step p { color: var(--muted); font-size: .88rem; }
+
+  .mail-box {
+    display: grid; grid-template-columns: 1.1fr .9fr; gap: 1.4rem; align-items: start;
+  }
+  .mail-box p { color: var(--muted); }
+  .mail-cta {
+    display: inline-flex; margin-top: 1rem; background: var(--c1); color: #111; text-decoration: none;
+    font-weight: 700; padding: .75rem 1.1rem; border-radius: 999px;
+  }
+
+  .helper { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .helper-head { padding: 1rem 1.2rem; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+  .helper-head strong { font-family: var(--serif); font-size: 1.2rem; }
+  .order-chip { font-family: ui-monospace, monospace; font-size: .78rem; color: var(--c3); }
+  .progress { display: flex; gap: 4px; padding: 0 1.2rem 1rem; }
+  .progress i { flex: 1; height: 3px; background: var(--line); border-radius: 99px; }
+  .progress i.on { background: var(--c1); }
+
+  .chat { padding: 0 1.2rem 1.2rem; min-height: 220px; }
+  .bubble { max-width: 36rem; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1rem; margin-bottom: .8rem; }
+  .bubble.me { margin-left: auto; background: color-mix(in srgb, var(--c1) 14%, var(--surface)); border-color: color-mix(in srgb, var(--c1) 35%, var(--line)); }
+  .opts { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+  .opt, .ghost {
+    border: 1px solid var(--line); background: #0e0e0c; color: var(--text);
+    padding: .55rem .8rem; border-radius: 999px; cursor: pointer; font: 600 .82rem var(--sans);
+  }
+  .opt:hover { border-color: var(--c1); color: var(--c1); }
+  .field-row { display: flex; gap: .5rem; margin-top: .7rem; flex-wrap: wrap; }
+  .field-row input, .field-row textarea, .field-row select {
+    background: #0e0e0c; border: 1px solid var(--line); color: var(--text);
+    border-radius: 10px; padding: .65rem .75rem; font: 500 .92rem var(--sans);
+  }
+  .field-row input, .field-row select { min-width: 180px; }
+  .field-row textarea { width: 100%; min-height: 90px; }
+  .draft {
+    background: #0c0c0b; border: 1px dashed var(--line); border-radius: 12px; padding: 1rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .82rem; white-space: pre-wrap;
+    color: #d8d4cc; margin-top: .6rem;
+  }
+  .actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1rem; }
+  .btn {
+    background: var(--c1); color: #111; border: 0; border-radius: 999px;
+    padding: .7rem 1rem; font: 700 .85rem var(--sans); cursor: pointer; text-decoration: none; display: inline-flex;
+  }
+  .btn.alt { background: transparent; color: var(--text); border: 1px solid var(--line); }
+
+  footer { padding: 1.4rem 6vw 2rem; color: var(--dim); font-size: .8rem; display: flex; justify-content: space-between; }
+
+  .cm-hub-btn {
+    position: fixed; z-index: 40;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    right: max(14px, env(safe-area-inset-right));
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 34px; padding: 0 12px 0 10px; border-radius: 999px;
+    background: rgba(10,10,10,.86); color: #f0ede8;
+    border: 1px solid rgba(200,240,74,.5);
+    font: 650 11px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase;
+    text-decoration: none;
+  }
+  .cm-hub-btn:hover { color: var(--c1); border-color: var(--c1); }
+
+  @media (max-width: 900px) {
+    .work-grid, .steps, .mail-box { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero { padding-top: 3rem; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="index.html">Conor McCutcheon <em>— Design</em></a>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#process">Process</a>
+    <a href="#request">Request</a>
+    <a href="#helper">Brief helper</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="kicker">Graphic design services</div>
+  <h1>Work that has to live<br>in the <em>real world.</em></h1>
+  <p class="lede">Logos, vehicle graphics, signage, and motion for shops that actually print and install. Tell me what you need — I’ll send a proof, we refine it, then it goes to production.</p>
+</header>
+
+<section id="work">
+  <h2>A handful of recent pieces</h2>
+  <p class="sec-sub">Placeholder frames for now. Swap the dashed boxes for your final files — names and notes can stay.</p>
+  <div class="work-grid">
+    <article class="work-card" style="--accent:#c8f04a">
+      <div class="work-frame"><span>Placeholder — logo / identity</span></div>
+      <div class="work-meta">
+        <h3>Identity &amp; vector logos</h3>
+        <p>Raster-to-vector rebuilds and clean marks that survive vinyl, print, and a 40-foot wall.</p>
+      </div>
+    </article>
+    <article class="work-card" style="--accent:#f07aaa">
+      <div class="work-frame"><span>Placeholder — vehicle / magnets</span></div>
+      <div class="work-meta">
+        <h3>Vehicle graphics</h3>
+        <p>Rooftop rollers, door magnets, and full-side layouts designed for install — not just a mockup.</p>
+      </div>
+    </article>
+    <article class="work-card" style="--accent:#6ab4f5">
+      <div class="work-frame"><span>Placeholder — signage / doors</span></div>
+      <div class="work-meta">
+        <h3>Signage &amp; storefront</h3>
+        <p>Door graphics, window lettering, and interior boards that read from the sidewalk.</p>
+      </div>
+    </article>
+    <article class="work-card" style="--accent:#c8f04a">
+      <div class="work-frame"><span>Placeholder — motion / ads</span></div>
+      <div class="work-meta">
+        <h3>Motion &amp; digital ads</h3>
+        <p>Silent loops for in-store screens and short branded spots built to cycle all day.</p>
+      </div>
+    </article>
+    <article class="work-card" style="--accent:#f07aaa">
+      <div class="work-frame"><span>Placeholder — print suite</span></div>
+      <div class="work-meta">
+        <h3>Print collateral</h3>
+        <p>Cards, menus, one-sheets. Production-ready files with bleeds and sensible type.</p>
+      </div>
+    </article>
+    <article class="work-card" style="--accent:#6ab4f5">
+      <div class="work-frame"><span>Placeholder — before / after</span></div>
+      <div class="work-meta">
+        <h3>Rebuilds</h3>
+        <p>Keep the equity, lose the pixel mush. Most jobs start as a photo of an old logo.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="process">
+  <h2>How a job actually moves</h2>
+  <p class="sec-sub">No mystery portal. You write, I reply, we proof, then we make it.</p>
+  <div class="steps">
+    <div class="step"><div class="step-n">01</div><h3>You send a brief</h3><p>Use the helper below or just email. What it is, size, quantity, and when you need it is enough to start.</p></div>
+    <div class="step"><div class="step-n">02</div><h3>I send a proof</h3><p>First look is a marked PDF or mockup. Redlines welcome. We do not go to print on a guess.</p></div>
+    <div class="step"><div class="step-n">03</div><h3>We revise</h3><p>Usually one or two rounds. If something is wrong in the file, it is wrong on the truck — so we catch it here.</p></div>
+    <div class="step"><div class="step-n">04</div><h3>Files + next step</h3><p>You get production files. If it is a FASTSIGNS / install job, I can stay on through output.</p></div>
+  </div>
+</section>
+
+<section id="request">
+  <h2>Prefer to skip the form?</h2>
+  <div class="mail-box">
+    <div>
+      <p>Email works. Attach a photo of the old logo, a napkin sketch, or a competitor you hate. Subject line can just be the job.</p>
+      <a class="mail-cta" href="mailto:conormcc.edits@gmail.com?subject=Design%20request">Email conormcc.edits@gmail.com</a>
+    </div>
+    <div class="step">
+      <h3>What helps a first reply</h3>
+      <p>Type of job · finished size · quantity · color / substrate if you know it · deadline · a reference image.</p>
+    </div>
+  </div>
+</section>
+
+<section id="helper">
+  <h2>Brief helper</h2>
+  <p class="sec-sub">Answer a few prompts. It drafts an email with a real order number you can send from your own mail app.</p>
+  <div class="helper">
+    <div class="helper-head">
+      <strong>Design desk</strong>
+      <span class="order-chip" id="orderChip"></span>
+    </div>
+    <div class="progress" id="progress"></div>
+    <div class="chat" id="chat"></div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Conor McCutcheon</span>
+  <a href="mailto:conormcc.edits@gmail.com">conormcc.edits@gmail.com</a>
+</footer>
+
+<a class="cm-hub-btn" href="index.html" title="Back to landing">← Hub</a>
+
+<script>
+(function () {
+  var EMAIL = "conormcc.edits@gmail.com";
+  var answers = {};
+  var step = 0;
+  var orderNo = makeOrderNo();
+  document.getElementById("orderChip").textContent = orderNo;
+
+  var STEPS = [
+    {
+      q: "What kind of job is this?",
+      key: "type",
+      choices: ["Logo / identity", "Vehicle graphics", "Signage / storefront", "Motion / screen ads", "Print collateral", "Not sure / other"]
+    },
+    {
+      q: "Is this new work or a rebuild of something that already exists?",
+      key: "origin",
+      choices: ["Brand new", "Rebuild / vectorize", "Refresh an existing mark"]
+    },
+    {
+      q: "Finished size or format?",
+      key: "size",
+      input: "text",
+      placeholder: "e.g. 24 × 36 board, vehicle magnet, 1080×1920 loop"
+    },
+    {
+      q: "Quantity?",
+      key: "qty",
+      input: "text",
+      placeholder: "e.g. 1, 4 magnets, 250 cards"
+    },
+    {
+      q: "When do you need a first proof?",
+      key: "when",
+      choices: ["ASAP / this week", "Within 2 weeks", "Flexible", "Date in mind"]
+    },
+    {
+      q: "Anything I should know — colors, install site, old files, budget?",
+      key: "notes",
+      input: "area",
+      placeholder: "Optional, but useful."
+    },
+    {
+      q: "Your name and the best email to reply to.",
+      key: "who",
+      input: "text",
+      placeholder: "Name — you@email.com"
+    }
+  ];
+
+  function makeOrderNo() {
+    var d = new Date();
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var day = String(d.getDate()).padStart(2, "0");
+    var n = Math.floor(Math.random() * 9000) + 1000;
+    return "GD-" + y + m + day + "-" + n;
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  function renderProgress() {
+    var wrap = document.getElementById("progress");
+    wrap.textContent = "";
+    STEPS.forEach(function (_, i) {
+      var d = el("i");
+      if (i <= step) d.className = "on";
+      wrap.appendChild(d);
+    });
+  }
+
+  function ask() {
+    renderProgress();
+    var s = STEPS[step];
+    var b = el("div", "bubble");
+    b.appendChild(el("p", "", s.q));
+    if (s.choices) {
+      var opts = el("div", "opts");
+      s.choices.forEach(function (c) {
+        var btn = el("button", "opt", c);
+        btn.type = "button";
+        btn.onclick = function () { answer(c); };
+        opts.appendChild(btn);
+      });
+      b.appendChild(opts);
+    } else {
+      var row = el("div", "field-row");
+      var input = s.input === "area" ? document.createElement("textarea") : document.createElement("input");
+      if (input.tagName === "INPUT") input.type = "text";
+      input.placeholder = s.placeholder || "";
+      var go = el("button", "opt", "Continue");
+      go.type = "button";
+      go.onclick = function () { answer(input.value.trim() || "—"); };
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && s.input !== "area") { e.preventDefault(); go.click(); }
+      });
+      row.appendChild(input);
+      row.appendChild(go);
+      b.appendChild(row);
+    }
+    document.getElementById("chat").appendChild(b);
+    b.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function answer(val) {
+    var s = STEPS[step];
+    answers[s.key] = val;
+    var mine = el("div", "bubble me", val);
+    document.getElementById("chat").appendChild(mine);
+    step += 1;
+    if (step < STEPS.length) ask();
+    else showDraft();
+  }
+
+  function draftText() {
+    return [
+      "Hi Conor,",
+      "",
+      "I'd like to start a design job. Details below.",
+      "",
+      "Order #: " + orderNo,
+      "Job type: " + (answers.type || "—"),
+      "New / rebuild: " + (answers.origin || "—"),
+      "Size / format: " + (answers.size || "—"),
+      "Quantity: " + (answers.qty || "—"),
+      "Timing: " + (answers.when || "—"),
+      "Notes: " + (answers.notes || "—"),
+      "From: " + (answers.who || "—"),
+      "",
+      "Sent from the design brief helper on consistency.ink."
+    ].join("\n");
+  }
+
+  function showDraft() {
+    renderProgress();
+    var body = draftText();
+    var subject = encodeURIComponent("Design request " + orderNo + " — " + (answers.type || "new job"));
+    var mail = "mailto:" + EMAIL + "?subject=" + subject + "&body=" + encodeURIComponent(body);
+    var box = el("div", "bubble");
+    box.appendChild(el("p", "", "Here’s a draft with order " + orderNo + ". It opens in your mail app addressed to " + EMAIL + "."));
+    var pre = el("div", "draft", body);
+    box.appendChild(pre);
+    var actions = el("div", "actions");
+    var send = el("a", "btn", "Open email draft");
+    send.href = mail;
+    var copy = el("button", "btn alt", "Copy text");
+    copy.type = "button";
+    copy.onclick = function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(body).then(function () { copy.textContent = "Copied"; });
+    };
+    var reset = el("button", "btn alt", "Start over");
+    reset.type = "button";
+    reset.onclick = function () {
+      answers = {}; step = 0; orderNo = makeOrderNo();
+      document.getElementById("orderChip").textContent = orderNo;
+      document.getElementById("chat").textContent = "";
+      ask();
+    };
+    actions.appendChild(send); actions.appendChild(copy); actions.appendChild(reset);
+    box.appendChild(actions);
+    document.getElementById("chat").appendChild(box);
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  ask();
+})();
+</script>
+</body>
+</html>
