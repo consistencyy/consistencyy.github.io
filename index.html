@@ -1,463 +1,488 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Conor McCutcheon</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conor McCutcheon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    :root {
-      --bg: #0a0a0a;
-      --text: #f0ede8;
-      --muted: #555550;
-      --serif: 'DM Serif Display', Georgia, serif;
-      --sans: 'DM Sans', system-ui, sans-serif;
-      --c1: #c8f04a;
-      --c2: #f07aaa;
-      --c3: #6ab4f5;
-    }
+  :root {
+    --bg: #0a0a0a;
+    --text: #f0ede8;
+    --muted: #555550;
+    --line: #1a1a18;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --c1: #c8f04a;
+    --c2: #f07aaa;
+    --c3: #6ab4f5;
+  }
 
-    body {
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--text);
-      -webkit-font-smoothing: antialiased;
-      min-height: 100svh;
-    }
+  html { scroll-behavior: smooth; }
 
-    /* PAGE SYSTEM */
-    .page {
-      display: none;
-      min-height: 100svh;
-      flex-direction: column;
-    }
-    .page.active { display: flex; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100svh;
+    overflow-x: hidden;
+  }
 
-    /* NAV */
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.75rem 5vw;
-      flex-shrink: 0;
-    }
+  #loader {
+    position: fixed; inset: 0; background: var(--bg); z-index: 999;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none; transition: opacity 0.6s ease;
+  }
+  #loader.hidden { opacity: 0; }
+  .loader-inner { display: flex; flex-direction: column; align-items: center; gap: 2rem; }
+  .loader-name {
+    font-family: var(--serif); font-size: clamp(1.5rem, 5vw, 2.5rem);
+    font-weight: 400; letter-spacing: -0.02em; color: var(--text);
+    opacity: 0; animation: fadeWord 0.6s ease 0.2s forwards;
+  }
+  .loader-bar-wrap { width: 180px; height: 1px; background: #1e1e1c; position: relative; overflow: hidden; }
+  .loader-bar {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3));
+    transform: scaleX(0); transform-origin: left;
+    animation: fillBar 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.4s forwards;
+  }
+  @keyframes fadeWord { to { opacity: 1; } }
+  @keyframes fillBar { to { transform: scaleX(1); } }
 
-    .nav-logo {
-      font-family: var(--serif);
-      font-size: 1rem;
-      color: var(--text);
-      text-decoration: none;
-      cursor: pointer;
-      background: none;
-      border: none;
-      position: relative;
-      overflow: hidden;
-      display: inline-block;
-      vertical-align: bottom;
-    }
+  .page {
+    display: none; min-height: 100svh; flex-direction: column;
+    opacity: 0; transform: translateY(10px);
+  }
+  .page.active { display: flex; animation: pageIn 0.5s cubic-bezier(0.4,0,0.2,1) forwards; }
+  @keyframes pageIn { to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 
-    .nav-logo .logo-default,
-    .nav-logo .logo-home {
-      display: block;
-      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
-    }
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 5vw; flex-shrink: 0;
+  }
+  .nav-logo {
+    font-family: var(--serif); font-size: 1rem; color: var(--text); text-decoration: none;
+    cursor: pointer; background: none; border: none; position: relative; overflow: hidden;
+    display: inline-block; vertical-align: bottom; line-height: 1.25;
+  }
+  .nav-logo .logo-default, .nav-logo .logo-home {
+    display: block; transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+  }
+  .nav-logo .logo-home {
+    position: absolute; top: 0; left: 0; white-space: nowrap;
+    transform: translateY(100%); opacity: 0; font-style: italic; color: var(--muted);
+  }
+  .nav-logo:hover .logo-default { transform: translateY(-100%); opacity: 0; }
+  .nav-logo:hover .logo-home { transform: translateY(0); opacity: 1; }
 
-    .nav-logo .logo-home {
-      position: absolute;
-      top: 0; left: 0;
-      white-space: nowrap;
-      transform: translateY(100%);
-      opacity: 0;
-      font-style: italic;
-      color: var(--muted);
-    }
+  .nav-contact {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; background: none; border: none; cursor: pointer;
+    transition: color 0.2s; font-family: var(--sans);
+  }
+  .nav-contact:hover { color: var(--text); }
 
-    .nav-logo:hover .logo-default {
-      transform: translateY(-100%);
-      opacity: 0;
-    }
+  main {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0.25rem 5vw 0.9rem; flex: 1; gap: 1.15rem;
+  }
 
-    .nav-logo:hover .logo-home {
-      transform: translateY(0);
-      opacity: 1;
-    }
+  .headline {
+    font-family: var(--serif); font-size: clamp(1.65rem, 3.6vw, 2.75rem); font-weight: 400;
+    line-height: 1.08; letter-spacing: -0.02em; color: var(--text);
+    white-space: nowrap; max-width: none;
+    margin-bottom: 8px;
+    opacity: 0; animation: fadeUp 0.6s ease 0.1s forwards;
+  }
+  .headline em { font-style: italic; color: var(--muted); }
 
-    .nav-contact {
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-decoration: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      transition: color 0.2s;
-      font-family: var(--sans);
-    }
-    .nav-contact:hover { color: var(--text); }
+  .section-label {
+    font-size: 0.64rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 0.55rem; display: block;
+  }
 
-    /* MAIN */
-    main {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 2rem 5vw 4rem;
-      flex: 1;
-    }
+  .cards {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0.7rem; align-items: stretch;
+  }
 
-    .headline {
-      font-family: var(--serif);
-      font-size: clamp(2.25rem, 6vw, 4.5rem);
-      font-weight: 400;
-      line-height: 1.06;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      margin-bottom: 3.5rem;
-      max-width: 18ch;
-    }
+  .card {
+    --card-bg: var(--c1);
+    background-color: var(--card-bg);
+    background-image: var(--card-image);
+    background-size: cover;
+    background-position: center;
+    text-decoration: none; color: #fff;
+    display: flex; flex-direction: column; gap: 0.38rem; border-radius: 10px;
+    cursor: pointer; border: none; text-align: left; font-family: var(--sans);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, filter 0.3s ease;
+    position: relative; overflow: hidden; padding: 1.05rem 1.1rem 0.9rem;
+    min-height: 158px;
+    opacity: 0; animation: fadeUp 0.6s ease forwards;
+    isolation: isolate;
+  }
+  .cards .card:nth-child(1) { animation-delay: 0.2s; }
+  .cards .card:nth-child(2) { animation-delay: 0.3s; }
+  .cards .card:nth-child(3) { animation-delay: 0.4s; }
 
-    .headline em {
-      font-style: italic;
-      color: var(--muted);
-    }
+  .card::after {
+    content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: color-mix(in srgb, var(--card-bg) 58%, transparent);
+    mix-blend-mode: color;
+  }
+  .card::before {
+    content: ''; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--card-bg) 22%, transparent) 0%,
+      color-mix(in srgb, var(--card-bg) 74%, #111) 100%
+    );
+    pointer-events: none;
+    transition: background 0.35s ease;
+  }
+  .card > * { position: relative; z-index: 2; }
 
-    /* CARDS */
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-    }
+  .card:hover {
+    transform: translateY(-6px) scale(1.015);
+    filter: brightness(1.06);
+    box-shadow: 0 18px 36px rgba(0,0,0,0.42);
+  }
+  .card:hover::before {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--card-bg) 10%, transparent) 0%,
+      color-mix(in srgb, var(--card-bg) 64%, #111) 100%
+    );
+  }
+  .card:hover .card-arrow { transform: translateX(5px) rotate(-40deg); }
+  .card:hover .card-num { opacity: 0.7; transform: scale(1.15); }
+  .card:active { transform: translateY(-2px) scale(0.99); transition-duration: 0.08s; }
 
-    .card {
-      background: var(--card-bg);
-      text-decoration: none;
-      color: #0a0a0a;
-      padding: 2.25rem 2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      border-radius: 10px;
-      cursor: pointer;
-      border: none;
-      text-align: left;
-      font-family: var(--sans);
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, filter 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
+  .card-1 { --card-bg: var(--c1); --card-image: url('images/work.png'); }
+  .card-2 { --card-bg: var(--c2); --card-image: url('images/design.png'); }
+  .card-3 { --card-bg: var(--c3); }
 
-    .card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(255,255,255,0.18);
-      transform: translateY(101%);
-      transition: transform 0.4s cubic-bezier(0.34, 1.2, 0.64, 1);
-      pointer-events: none;
-    }
+  .card-num {
+    font-family: var(--serif); font-style: italic; font-size: 0.74rem; color: rgba(255,255,255,0.78);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.55), 0 0 10px rgba(0,0,0,0.35);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease; display: inline-block;
+  }
+  .card-title {
+    font-family: var(--serif); font-size: clamp(1rem, 1.5vw, 1.28rem); font-weight: 400;
+    line-height: 1.15; letter-spacing: -0.015em; color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.6), 0 0 12px rgba(0,0,0,0.4);
+  }
+  .card-desc {
+    font-size: 0.74rem; color: rgba(255,255,255,0.86); font-weight: 400;
+    line-height: 1.4; flex: 1;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.55), 0 0 10px rgba(0,0,0,0.35);
+  }
+  .card-arrow {
+    font-size: 0.9rem; color: rgba(255,255,255,0.82);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.55), 0 0 10px rgba(0,0,0,0.35);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    margin-top: auto; display: inline-block;
+  }
 
-    .card:hover { transform: translateY(-8px) scale(1.02); filter: brightness(1.05); box-shadow: 0 24px 48px rgba(0,0,0,0.4); }
-    .card:hover::before { transform: translateY(0); }
-    .card:hover .card-arrow { transform: translateX(5px) rotate(-40deg); }
-    .card:hover .card-num { opacity: 0.7; transform: scale(1.15); }
-    .card:active { transform: translateY(-2px) scale(0.99); transition-duration: 0.08s; }
+  .card.card-split { padding: 0; background-image: none; }
+  .card.card-split::before,
+  .card.card-split::after { display: none; }
 
-    .card-1 { --card-bg: var(--c1); }
-    .card-2 { --card-bg: var(--c2); }
-    .card-3 { --card-bg: var(--c3); }
+  .split-half {
+    flex: 1; display: flex; flex-direction: column; gap: 0.2rem;
+    padding: 0.72rem 1rem 0.7rem; text-decoration: none; color: #fff;
+    position: relative; z-index: 2; overflow: hidden;
+    background-color: var(--half-bg, var(--c3));
+    background-image: var(--half-image);
+    background-size: cover;
+    background-position: center;
+    isolation: isolate;
+    transition: filter 0.25s ease;
+  }
+  .split-half::after {
+    content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: color-mix(in srgb, var(--half-bg) 58%, transparent);
+    mix-blend-mode: color;
+  }
+  .split-half::before {
+    content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--half-bg) 18%, transparent),
+      color-mix(in srgb, var(--half-bg) 76%, #111)
+    );
+    transition: background 0.25s ease;
+  }
+  .split-half > * { position: relative; z-index: 2; }
+  .split-half:hover { filter: brightness(1.08); }
+  .split-half:hover .card-arrow { transform: translateX(5px) rotate(-40deg); }
+  .split-notary { --half-bg: var(--c3); --half-image: url('images/notary.png'); }
+  .split-photo { --half-bg: #7ad0c6; --half-image: url('images/photo.png'); }
 
-    .card-num {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 0.875rem;
-      color: rgba(0,0,0,0.4);
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
-      display: inline-block;
-    }
+  .split-divider { position: relative; height: 1px; background: rgba(0,0,0,0.22); margin: 0; z-index: 3; }
+  .split-badge {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    background: #0a0a0a; color: var(--c1); font-family: var(--serif); font-style: italic;
+    font-size: 0.64rem; width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.35); pointer-events: none;
+  }
 
-    .card-title {
-      font-family: var(--serif);
-      font-size: clamp(1.25rem, 2.25vw, 1.75rem);
-      font-weight: 400;
-      line-height: 1.1;
-      letter-spacing: -0.015em;
-      color: #0a0a0a;
-    }
+  .quicklinks { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .quicklinks a { opacity: 0; animation: fadeUp 0.5s ease forwards; }
+  .quicklinks a:nth-child(1) { animation-delay: 0.5s; }
+  .quicklinks a:nth-child(2) { animation-delay: 0.56s; }
+  .quicklinks a:nth-child(3) { animation-delay: 0.62s; }
 
-    .card-desc {
-      font-size: 0.85rem;
-      color: rgba(0,0,0,0.55);
-      font-weight: 400;
-      line-height: 1.65;
-      flex: 1;
-    }
+  .quicklink {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.42rem 0.85rem; border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--ql-color) 35%, var(--line));
+    background: color-mix(in srgb, var(--ql-color) 8%, rgba(255,255,255,0.02));
+    color: var(--ql-color); text-decoration: none; font-size: 0.73rem; font-weight: 500;
+    transition: all 0.25s cubic-bezier(0.34, 1.2, 0.64, 1);
+  }
+  .quicklink:hover {
+    transform: translateY(-3px); border-color: var(--ql-color); color: var(--ql-color);
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--ql-color) 18%, rgba(0,0,0,0.35));
+  }
+  .quicklink-blue { --ql-color: var(--c3); }
+  .quicklink-green { --ql-color: var(--c1); }
+  .quicklink-pink { --ql-color: var(--c2); }
 
-    .card-arrow {
-      font-size: 1rem;
-      color: rgba(0,0,0,0.4);
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-      margin-top: auto;
-      display: inline-block;
-    }
+  .socials { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .socials a { opacity: 0; animation: fadeUp 0.5s ease forwards; }
+  .socials a:nth-child(1) { animation-delay: 0.72s; }
+  .socials a:nth-child(2) { animation-delay: 0.76s; }
+  .socials a:nth-child(3) { animation-delay: 0.8s; }
+  .socials a:nth-child(4) { animation-delay: 0.84s; }
+  .socials a:nth-child(5) { animation-delay: 0.88s; }
 
-    /* FOOTER */
-    footer {
-      padding: 1.5rem 5vw;
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.75rem;
-      color: var(--muted);
-      flex-shrink: 0;
-    }
+  .social-btn {
+    width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line); background: rgba(255,255,255,0.02); color: var(--muted);
+    transition: all 0.25s cubic-bezier(0.34, 1.2, 0.64, 1);
+  }
+  .social-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .social-btn:hover {
+    transform: translateY(-3px); color: var(--soc-color); border-color: var(--soc-color);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+  }
+  .social-btn:nth-of-type(5n+1) { --soc-color: var(--c1); }
+  .social-btn:nth-of-type(5n+2) { --soc-color: var(--c2); }
+  .social-btn:nth-of-type(5n+3) { --soc-color: var(--c3); }
+  .social-btn:nth-of-type(5n+4) { --soc-color: var(--c1); }
+  .social-btn:nth-of-type(5n+5) { --soc-color: var(--c2); }
 
-    footer a { color: inherit; text-decoration: none; }
-    footer a:hover { color: var(--text); }
+  footer {
+    padding: 0.65rem 5vw 0.85rem; display: flex; justify-content: space-between;
+    font-size: 0.7rem; color: var(--muted); flex-shrink: 0;
+  }
+  footer a { color: inherit; text-decoration: none; }
+  footer a:hover { color: var(--text); }
 
-    /* CONTACT PAGE */
-    .contact-main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 2rem 5vw 4rem;
-    }
+  .contact-main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 2rem 5vw 4rem; }
+  .contact-headline {
+    font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.75rem); font-weight: 400;
+    letter-spacing: -0.02em; line-height: 1.06; color: var(--text); margin-bottom: 3rem;
+    opacity: 0; animation: fadeUp 0.6s ease 0.1s forwards;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 0; max-width: 560px; }
+  .contact-row {
+    display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 0;
+    border-top: 1px solid var(--line); text-decoration: none; color: var(--text);
+    transition: color 0.2s; gap: 1rem; opacity: 0; animation: fadeUp 0.5s ease forwards;
+  }
+  .contact-row:nth-child(1) { animation-delay: 0.2s; }
+  .contact-row:nth-child(2) { animation-delay: 0.28s; }
+  .contact-row:nth-child(3) { animation-delay: 0.36s; }
+  .contact-row:nth-child(4) { animation-delay: 0.44s; }
+  .contact-row:last-child { border-bottom: 1px solid var(--line); }
+  .contact-row:hover { color: var(--row-color); }
+  .contact-row:hover .contact-arrow { transform: translateX(4px); }
+  .contact-row-1 { --row-color: var(--c1); }
+  .contact-row-2 { --row-color: var(--c2); }
+  .contact-row-3 { --row-color: var(--c3); }
+  .contact-row-4 { --row-color: var(--c1); }
+  .contact-label {
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); min-width: 72px;
+  }
+  .contact-value { font-family: var(--serif); font-size: clamp(1rem, 2.5vw, 1.5rem); font-weight: 400; letter-spacing: -0.01em; flex: 1; }
+  .contact-arrow { color: var(--muted); font-size: 1rem; transition: transform 0.25s ease; flex-shrink: 0; }
 
-    .contact-headline {
-      font-family: var(--serif);
-      font-size: clamp(2rem, 5vw, 3.75rem);
-      font-weight: 400;
-      letter-spacing: -0.02em;
-      line-height: 1.06;
-      color: var(--text);
-      margin-bottom: 3rem;
-    }
+  @media (min-width: 900px) {
+    body { height: 100svh; overflow: hidden; }
+    .page.active { height: 100svh; overflow: hidden; }
+  }
 
-    .contact-links {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      max-width: 560px;
-    }
+  @media (max-width: 900px) {
+    .headline { white-space: normal; font-size: clamp(1.6rem, 6vw, 2.3rem); }
+  }
 
-    .contact-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1.5rem 0;
-      border-top: 1px solid #1a1a18;
-      text-decoration: none;
-      color: var(--text);
-      transition: color 0.2s;
-      gap: 1rem;
-    }
-
-    .contact-row:last-child { border-bottom: 1px solid #1a1a18; }
-
-    .contact-row:hover { color: var(--row-color); }
-    .contact-row:hover .contact-arrow { transform: translateX(4px); }
-
-    .contact-row-1 { --row-color: var(--c1); }
-    .contact-row-2 { --row-color: var(--c2); }
-    .contact-row-3 { --row-color: var(--c3); }
-
-    .contact-label {
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      min-width: 72px;
-    }
-
-    .contact-value {
-      font-family: var(--serif);
-      font-size: clamp(1rem, 2.5vw, 1.5rem);
-      font-weight: 400;
-      letter-spacing: -0.01em;
-      flex: 1;
-    }
-
-    .contact-arrow {
-      color: var(--muted);
-      font-size: 1rem;
-      transition: transform 0.25s ease;
-      flex-shrink: 0;
-    }
-
-    /* LOADER */
-    #loader {
-      position: fixed;
-      inset: 0;
-      background: var(--bg);
-      z-index: 999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      transition: opacity 0.6s ease;
-    }
-
-    #loader.hidden { opacity: 0; }
-
-    .loader-inner {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2rem;
-    }
-
-    .loader-name {
-      font-family: var(--serif);
-      font-size: clamp(1.5rem, 5vw, 2.5rem);
-      font-weight: 400;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      opacity: 0;
-      animation: fadeWord 0.6s ease 0.2s forwards;
-    }
-
-    .loader-bar-wrap {
-      width: 180px;
-      height: 1px;
-      background: #1e1e1c;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .loader-bar {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3));
-      transform: scaleX(0);
-      transform-origin: left;
-      animation: fillBar 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.4s forwards;
-    }
-
-    @keyframes fadeWord {
-      to { opacity: 1; }
-    }
-
-    @keyframes fillBar {
-      to { transform: scaleX(1); }
-    }
-
-    @media (max-width: 640px) {
-      .cards { grid-template-columns: 1fr; gap: 0.75rem; }
-      .headline { margin-bottom: 2.5rem; }
-      .contact-value { font-size: 1rem; }
-    }
-  </style>
+  @media (max-width: 640px) {
+    body { height: auto; overflow: auto; }
+    .page.active { height: auto; overflow: visible; }
+    .cards { grid-template-columns: 1fr; gap: 0.65rem; }
+    .card { min-height: 148px; }
+    .contact-value { font-size: 1rem; }
+    main { gap: 1.5rem; padding: 1rem 5vw 2rem; }
+  }
+</style>
 </head>
 <body>
 
-  <!-- LOADER -->
   <div id="loader">
     <div class="loader-inner">
-      <span class="loader-name">loading...</span>
-      <div class="loader-bar-wrap">
-        <div class="loader-bar"></div>
-      </div>
+      <div class="loader-name">Conor McCutcheon</div>
+      <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
     </div>
   </div>
 
-  <!-- HOME PAGE -->
   <div class="page active" id="page-home">
     <nav>
-      <button class="nav-logo" onclick="show('home')">
-        <span class="logo-default">Conor McCutcheon</span>
-        <span class="logo-home">&#8592; Home</span>
-      </button>
       <button class="nav-contact" onclick="show('contact')">Contact</button>
+      <a class="nav-logo" href="https://consistency.ink/windows-xp" target="_blank" rel="noopener">
+        <span class="logo-default">Conor McCutcheon</span>
+        <span class="logo-home">View my work →</span>
+      </a>
     </nav>
 
     <main>
       <h1 class="headline">What brings you <em>here today?</em></h1>
 
       <div class="cards">
-        <button class="card card-1" onclick="location.href='https://consistency.ink/windows-xp/'">
+        <a class="card card-1" href="https://consistency.ink/windows-xp/" target="_blank" rel="noopener">
           <span class="card-num">i.</span>
-          <h2 class="card-title">Portfolio</h2>
-          <p class="card-desc">Browse my work — design, development, and creative projects.</p>
-          <span class="card-arrow">&#8594;</span>
-        </button>
+          <h2 class="card-title">View My Work</h2>
+          <p class="card-desc">Jump into the retro desktop portfolio — brand, video, and design work.</p>
+          <span class="card-arrow">→</span>
+        </a>
 
-        <button class="card card-2" onclick="location.href='/design'">
+        <a class="card card-2" href="https://www.consistency.ink/design/" target="_blank" rel="noopener">
           <span class="card-num">ii.</span>
           <h2 class="card-title">Graphic Design Services</h2>
           <p class="card-desc">Hire me for a project — services, pricing, and contact all in one place.</p>
-          <span class="card-arrow">&#8594;</span>
-        </button>
+          <span class="card-arrow">→</span>
+        </a>
 
-        <button class="card card-3" onclick="location.href='https://consistency.ink/windows-xp/notary'">
-          <span class="card-num">iii.</span>
-          <h2 class="card-title">Mobile Notary</h2>
-          <p class="card-desc">Licensed mobile notary for loan signings and legal documents — I come to you.</p>
-          <span class="card-arrow">&#8594;</span>
-        </button>
+        <div class="card card-3 card-split">
+          <a href="https://consistency.ink/windows-xp/notary" class="split-half split-notary" target="_blank" rel="noopener">
+            <span class="card-num">iii.</span>
+            <h2 class="card-title">Mobile Notary</h2>
+            <p class="card-desc">Licensed mobile notary for loan signings and legal documents — I come to you.</p>
+            <span class="card-arrow">→</span>
+          </a>
+          <div class="split-divider"><span class="split-badge">OR</span></div>
+          <a href="https://mccutcheon.myportfolio.com" class="split-half split-photo" target="_blank" rel="noopener">
+            <span class="card-num">iv.</span>
+            <h2 class="card-title">Photography &amp; Booking</h2>
+            <p class="card-desc">Portraits, sessions, and booking — see the work and lock a date.</p>
+            <span class="card-arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <span class="section-label">More tools</span>
+        <div class="quicklinks">
+          <a class="quicklink quicklink-blue" href="https://conorcrownawardproofs-star.github.io/ordertracker/">🏆 Crown Awards Tracker</a>
+          <a class="quicklink quicklink-green" href="https://conorcrownawardproofs-star.github.io/budgeter/">💰 Private Budgeter</a>
+          <a class="quicklink quicklink-pink" href="https://conorcrownawardproofs-star.github.io/bingo/">🎲 Friday Bingo Player</a>
+        </div>
+      </div>
+
+      <div>
+        <span class="section-label">Find me elsewhere</span>
+        <div class="socials">
+          <a class="social-btn" href="https://www.youtube.com/@ConsistencyFilms" title="YouTube — Consistency Films" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+          </a>
+          <a class="social-btn" href="https://www.instagram.com/conormccutcheon_" title="Instagram" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a class="social-btn" href="#" title="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a class="social-btn" href="https://github.com/conorcrownawardproofs-star" title="GitHub" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+          <a class="social-btn" href="#" title="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+          </a>
+        </div>
       </div>
     </main>
 
     <footer>
-      <span>&copy; 2026 Conor McCutcheon</span>
+      <span>© 2026 Conor McCutcheon</span>
       <button class="nav-contact" onclick="show('contact')" style="font-size:0.75rem;">conormcc.edits@gmail.com</button>
     </footer>
   </div>
 
-  <!-- CONTACT PAGE -->
   <div class="page" id="page-contact">
     <nav>
-      <button class="nav-logo" onclick="show('home')">
+      <button class="nav-contact" onclick="show('home')">← Back</button>
+      <a class="nav-logo" href="https://consistency.ink/windows-xp" target="_blank" rel="noopener">
         <span class="logo-default">Conor McCutcheon</span>
-        <span class="logo-home">&#8592; Home</span>
-      </button>
-      <button class="nav-contact" onclick="show('home')">&#8592; Back</button>
+        <span class="logo-home">View my work →</span>
+      </a>
     </nav>
 
     <div class="contact-main">
       <h1 class="contact-headline">Get in touch.</h1>
-
       <div class="contact-links">
         <a href="tel:+19144322249" class="contact-row contact-row-1">
           <span class="contact-label">Phone</span>
           <span class="contact-value">(914) 432-2249</span>
-          <span class="contact-arrow">&#8594;</span>
+          <span class="contact-arrow">→</span>
         </a>
         <a href="mailto:conormcc.edits@gmail.com" class="contact-row contact-row-2">
           <span class="contact-label">Email</span>
           <span class="contact-value">conormcc.edits@gmail.com</span>
-          <span class="contact-arrow">&#8594;</span>
+          <span class="contact-arrow">→</span>
         </a>
-        <a href="https://youtube.com/@Consistencyy" target="_blank" class="contact-row contact-row-3">
+        <a href="https://youtube.com/@Consistencyy" target="_blank" rel="noopener" class="contact-row contact-row-3">
           <span class="contact-label">YouTube</span>
           <span class="contact-value">@Consistencyy</span>
-          <span class="contact-arrow">&#8594;</span>
+          <span class="contact-arrow">→</span>
+        </a>
+        <a href="https://github.com/consistencyy" target="_blank" rel="noopener" class="contact-row contact-row-4">
+          <span class="contact-label">GitHub</span>
+          <span class="contact-value">@consistencyy</span>
+          <span class="contact-arrow">→</span>
         </a>
       </div>
     </div>
 
     <footer>
-      <span>&copy; 2026 Conor McCutcheon</span>
+      <span>© 2026 Conor McCutcheon</span>
     </footer>
   </div>
 
   <script>
     function show(page) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById('page-' + page).classList.add('active');
+      const current = document.querySelector('.page.active');
+      const next = document.getElementById('page-' + page);
+      if (current === next) return;
+      current.classList.remove('active');
+      next.classList.add('active');
       window.scrollTo(0, 0);
     }
 
-    // Dismiss loader after bar finishes (0.4s delay + 1.2s fill + 0.1s buffer)
     setTimeout(() => {
       const loader = document.getElementById('loader');
       loader.classList.add('hidden');
       setTimeout(() => loader.remove(), 600);
     }, 1800);
   </script>
+
 </body>
 </html>
